@@ -62,7 +62,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
         <table style="width:100%;border-collapse:collapse">
           ${itemsHtml}
           <tr><td style="padding:8px 0"><strong>Subtotal</strong></td><td style="text-align:right"><strong>₱${data.subtotal.toFixed(2)}</strong></td></tr>
-          ${data.shippingFee > 0 ? `<tr><td style="padding:8px 0">Shipping</td><td style="text-align:right">₱${data.shippingFee.toFixed(2)}</td></tr>` : ''}
+          <tr><td style="padding:8px 0">Shipping</td><td style="text-align:right">${data.shippingFee > 0 ? `₱${data.shippingFee.toFixed(2)}` : '<strong style="color:#15803d">FREE</strong>'}</td></tr>
           ${data.serviceFee > 0 ? `<tr><td style="padding:8px 0">Gateway fee</td><td style="text-align:right">₱${data.serviceFee.toFixed(2)}</td></tr>` : ''}
           <tr><td style="padding:8px 0;font-size:18px"><strong>Total</strong></td><td style="text-align:right;font-size:18px"><strong>₱${data.total.toFixed(2)}</strong></td></tr>
         </table>

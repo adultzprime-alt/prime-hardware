@@ -7,7 +7,7 @@ import { formatMoney } from '@/lib/db';
 
 type PaymentChannel = { name: string; slug: string; code: string; logo: string; is_web_payment: boolean; category: { name: string; slug: string } };
 type FeeQuote = { service_fee: number; total_amount: number; is_web_payment: boolean };
-type ShippingQuote = { fee: number; zone: string };
+type ShippingQuote = { fee: number; originalFee: number; zone: string; promoLabel: string | null; isFreeShipping: boolean };
 type LocationOption = { code: string; name: string };
 
 const initialForm = {
@@ -114,6 +114,7 @@ export default function CheckoutPage() {
   }, [form.provinceCode]);
 
   const shippingFee = shipping?.fee ?? 0;
+  const originalShippingFee = shipping?.originalFee ?? shippingFee;
   const gatewayBase = subtotal + shippingFee;
 
   useEffect(() => {
@@ -228,10 +229,25 @@ export default function CheckoutPage() {
           </div>
           <div className="mt-4 space-y-2 border-t pt-4 text-sm">
             <div className="flex justify-between"><span>Subtotal</span><strong>{formatMoney(subtotal)}</strong></div>
-            <div className="flex justify-between text-slate-600"><span>Shipping {shipping ? `(${shipping.zone})` : ''}</span><strong>{form.provinceCode ? formatMoney(shippingFee) : 'Select province'}</strong></div>
+            <div className="flex justify-between gap-3 text-slate-600">
+              <span>Shipping {shipping ? `(${shipping.zone})` : ''}</span>
+              <strong className="text-right">
+                {!form.provinceCode ? 'Select province' : shipping?.isFreeShipping ? (
+                  <span className="inline-flex items-center gap-2">
+                    <span className="font-bold text-slate-400 line-through">{formatMoney(originalShippingFee)}</span>
+                    <span className="text-green-700">{formatMoney(shippingFee)}</span>
+                  </span>
+                ) : formatMoney(shippingFee)}
+              </strong>
+            </div>
             <div className="flex justify-between text-slate-600"><span>Gateway fee</span><strong>{formatMoney(serviceFee)}</strong></div>
             <div className="flex justify-between text-lg font-black"><span>Total to pay</span><span>{formatMoney(total)}</span></div>
           </div>
+          {shipping?.isFreeShipping ? (
+            <div className="mt-4 rounded-xl border border-green-200 bg-green-50 p-3 text-xs font-bold text-green-800">
+              Free shipping campaign applied. Your delivery fee is waived before payment.
+            </div>
+          ) : null}
           {items.length ? (
             <button disabled={!selectedChannel || submitting} className="mt-5 w-full rounded-xl bg-amber-500 py-3 font-black text-white disabled:bg-slate-300">
               {submitting ? 'Starting checkout...' : gatewayConfigured ? 'Continue to Payment' : 'Place Order Request'}

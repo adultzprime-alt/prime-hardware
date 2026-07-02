@@ -58,6 +58,9 @@ function CartDrawer() {
         </div>
         <div className="sticky bottom-0 border-t bg-white p-5">
           <div className="mb-4 flex items-center justify-between text-lg font-black"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
+          <div className="mb-4 rounded-xl border border-green-200 bg-green-50 p-3 text-xs font-bold text-green-800">
+            Free shipping campaign applied at checkout.
+          </div>
           <div className="grid gap-2 sm:grid-cols-2">
             <Link onClick={closeDrawer} href="/cart" className="rounded-xl border border-slate-800 py-3 text-center font-black text-slate-800 hover:bg-slate-50">View Cart</Link>
             <Link onClick={closeDrawer} href="/checkout" className={`rounded-xl py-3 text-center font-black text-white shadow-lg shadow-amber-200 ${items.length ? 'bg-amber-500 hover:bg-amber-600' : 'pointer-events-none bg-slate-300 shadow-none'}`}>Checkout</Link>
@@ -83,6 +86,7 @@ function CartDrawer() {
 function PromoTicker() {
   const items = [
     'Hardware essentials sale now live',
+    'Launch free shipping campaign',
     'Bulk orders accepted',
     'Plumbing & electrical picks',
     'Tools under ₱199',

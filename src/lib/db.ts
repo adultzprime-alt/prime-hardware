@@ -73,7 +73,13 @@ export type OrderItem = {
   line_total: number;
 };
 
-export type ShippingQuote = { fee: number; zone: string };
+export type ShippingQuote = {
+  fee: number;
+  originalFee: number;
+  zone: string;
+  promoLabel: string | null;
+  isFreeShipping: boolean;
+};
 
 export type VariantWithProduct = ProductVariant & {
   product: { id: string; slug: string; name: string; brand: string } | null;
@@ -243,7 +249,7 @@ export const products: Product[] = [
   {
     id: 'p-pvc-elbow-half-inch', slug: 'pvc-elbow-half-inch', name: 'PVC Elbow 1/2 inch', brand: 'Carter',
     description: 'Standard 1/2-inch PVC elbow fitting for simple sink, drain, and small water-line repairs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/pvc-pipe-1-2-inch-3m/hero.jpg`, rating: 4.3, sold: 260, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/pvc-elbow-half-inch/hero.png`, rating: 4.3, sold: 260, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-13T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-pvc-elbow-half-inch', 'p-pvc-elbow-half-inch', 'PVC-ELBOW-12', 'Size: 1/2 inch', 12, 16, 35, 500, true)],
@@ -251,7 +257,7 @@ export const products: Product[] = [
   {
     id: 'p-cable-clips-10pc', slug: 'cable-clips-10mm-10pc', name: 'Cable Clips 10mm (10-pack)', brand: 'VoltX',
     description: 'Nail-in cable clips for keeping extension cords, charger lines, and light wiring tidy along walls.',
-    image_path: `${PRODUCT_IMAGE_BASE}/surge-extension-cord-5m/hero.jpg`, rating: 4.5, sold: 310, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/cable-clips-10mm-10pc/hero.png`, rating: 4.5, sold: 310, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-14T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-cable-clips-10pc', 'p-cable-clips-10pc', 'CLIP-CABLE-10MM-10', 'Pack: 10 pieces', 15, 20, 30, 350, true)],
@@ -259,7 +265,7 @@ export const products: Product[] = [
   {
     id: 'p-flat-washer-10pc', slug: 'flat-washer-assorted-10pc', name: 'Flat Washer Assorted (10-pack)', brand: 'LockRight',
     description: 'Assorted flat washers for screws, bolts, brackets, and light fixture repairs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/stainless-door-hinge-4inch/hero.jpg`, rating: 4.4, sold: 205, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/flat-washer-assorted-10pc/hero.png`, rating: 4.4, sold: 205, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-15T00:00:00.000Z',
     category: { slug: 'hardware-fixtures', name: 'Hardware Fixtures' },
     variants: [v('v-flat-washer-10pc', 'p-flat-washer-10pc', 'WSHR-FLAT-ASST-10', 'Pack: 10 pieces', 16, 21, 45, 320, true)],
@@ -267,7 +273,7 @@ export const products: Product[] = [
   {
     id: 'p-wood-screws-1-inch-12pc', slug: 'wood-screws-1-inch-12pc', name: 'Wood Screws 1 inch (12-pack)', brand: 'LockRight',
     description: 'Sharp-thread 1-inch wood screws for shelves, small brackets, panels, and home repairs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/magnetic-screwdriver-set-10pc/hero.jpg`, rating: 4.6, sold: 390, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/wood-screws-1-inch-12pc/hero.png`, rating: 4.6, sold: 390, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-16T00:00:00.000Z',
     category: { slug: 'hardware-fixtures', name: 'Hardware Fixtures' },
     variants: [v('v-wood-screws-1in-12pc', 'p-wood-screws-1-inch-12pc', 'SCRW-WOOD-1IN-12', 'Pack: 12 pieces', 18, 24, 50, 300, true)],
@@ -275,7 +281,7 @@ export const products: Product[] = [
   {
     id: 'p-teflon-tape-roll', slug: 'thread-seal-tape-roll', name: 'Thread Seal Tape Roll', brand: 'CleanJet',
     description: 'PTFE thread seal tape for faucet, bidet, shower, and PVC fitting installs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/handheld-bidet-sprayer/hero.jpg`, rating: 4.7, sold: 520, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/thread-seal-tape-roll/hero.png`, rating: 4.7, sold: 520, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-17T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-teflon-tape-roll', 'p-teflon-tape-roll', 'TAPE-PTFE-ROLL', 'Roll: Standard', 18, 22, 25, 400, true)],
@@ -283,7 +289,7 @@ export const products: Product[] = [
   {
     id: 'p-electrical-tape-mini', slug: 'mini-electrical-tape-roll', name: 'Mini Electrical Tape Roll', brand: 'VoltX',
     description: 'Compact black PVC electrical tape roll for quick insulation, cable marking, and light repairs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/surge-extension-cord-5m/hero.jpg`, rating: 4.4, sold: 275, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/mini-electrical-tape-roll/hero.png`, rating: 4.4, sold: 275, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-18T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-electrical-tape-mini', 'p-electrical-tape-mini', 'TAPE-ELEC-MINI-BLK', 'Color: Black', 19, 25, 35, 300, true)],
@@ -291,7 +297,7 @@ export const products: Product[] = [
   {
     id: 'p-rubber-feet-4pc', slug: 'rubber-feet-4pc', name: 'Rubber Feet 4-pack', brand: 'SeatPro',
     description: 'Stick-on rubber feet for chairs, small shelves, desk accessories, and anti-slip fixes.',
-    image_path: `${PRODUCT_IMAGE_BASE}/steel-folding-chair/hero.jpg`, rating: 4.2, sold: 145, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/rubber-feet-4pc/hero.png`, rating: 4.2, sold: 145, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-19T00:00:00.000Z',
     category: { slug: 'home-essentials', name: 'Home Essentials' },
     variants: [v('v-rubber-feet-4pc', 'p-rubber-feet-4pc', 'FEET-RUBBER-4PC', 'Pack: 4 pieces', 19, 25, 30, 180, true)],
@@ -299,7 +305,7 @@ export const products: Product[] = [
   {
     id: 'p-wall-plug-6mm-10pc', slug: 'plastic-wall-plug-6mm-10pc', name: 'Plastic Wall Plug 6mm (10-pack)', brand: 'BuildMate',
     description: '6mm plastic wall anchors for concrete and masonry screw mounting jobs.',
-    image_path: `${PRODUCT_IMAGE_BASE}/stainless-door-hinge-4inch/hero.jpg`, rating: 4.5, sold: 330, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/plastic-wall-plug-6mm-10pc/hero.png`, rating: 4.5, sold: 330, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-20T00:00:00.000Z',
     category: { slug: 'hardware-fixtures', name: 'Hardware Fixtures' },
     variants: [v('v-wall-plug-6mm-10pc', 'p-wall-plug-6mm-10pc', 'ANCHOR-PLUG-6MM-10', 'Pack: 10 pieces', 20, 28, 40, 250, true)],
@@ -307,7 +313,7 @@ export const products: Product[] = [
   {
     id: 'p-sandpaper-sheet-120-grit', slug: 'sandpaper-sheet-120-grit', name: 'Sandpaper Sheet 120 Grit', brand: 'TurnPro',
     description: 'General-purpose 120-grit sandpaper sheet for smoothing wood, filler, paint prep, and small DIY work.',
-    image_path: `${PRODUCT_IMAGE_BASE}/magnetic-screwdriver-set-10pc/hero.jpg`, rating: 4.3, sold: 185, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/sandpaper-sheet-120-grit/hero.png`, rating: 4.3, sold: 185, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-21T00:00:00.000Z',
     category: { slug: 'tools', name: 'Tools' },
     variants: [v('v-sandpaper-120', 'p-sandpaper-sheet-120-grit', 'SAND-120-SHEET', 'Grit: 120', 20, 25, 20, 240, true)],
@@ -315,7 +321,7 @@ export const products: Product[] = [
   {
     id: 'p-zip-ties-20pc', slug: 'nylon-zip-ties-4-inch-20pc', name: 'Nylon Zip Ties 4-inch (20-pack)', brand: 'VoltX',
     description: 'Small nylon zip ties for cable bundling, shelf labels, light organizing, and quick fixes.',
-    image_path: `${PRODUCT_IMAGE_BASE}/surge-extension-cord-5m/hero.jpg`, rating: 4.6, sold: 410, badge: '₱20 DEAL',
+    image_path: `${PRODUCT_IMAGE_BASE}/nylon-zip-ties-4-inch-20pc/hero.png`, rating: 4.6, sold: 410, badge: '₱20 DEAL',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-22T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-zip-ties-20pc', 'p-zip-ties-20pc', 'TIE-NYLON-4IN-20', 'Pack: 20 pieces', 20, 26, 25, 300, true)],
@@ -397,6 +403,11 @@ function findVariant(variantId: string): ProductVariant | undefined {
 }
 
 // ---------- shipping ----------
+export const shippingPromo = {
+  enabled: true,
+  label: 'Launch free shipping campaign',
+};
+
 const OUTSIDE_LUZON = [
   'cebu', 'bohol', 'negros', 'iloilo', 'capiz', 'aklan', 'antique', 'leyte', 'samar',
   'davao', 'cotabato', 'zamboanga', 'misamis', 'bukidnon', 'camiguin', 'lanao',
@@ -421,7 +432,13 @@ export async function calculateShipping(provinceCode: string, provinceName: stri
   };
 
   const bracket = rates[zone].find((r) => totalGrams <= r.max) ?? rates[zone][rates[zone].length - 1];
-  return { fee: bracket.fee, zone };
+  return {
+    fee: shippingPromo.enabled ? 0 : bracket.fee,
+    originalFee: bracket.fee,
+    zone,
+    promoLabel: shippingPromo.enabled ? shippingPromo.label : null,
+    isFreeShipping: shippingPromo.enabled,
+  };
 }
 
 // ---------- order store (Supabase when configured, in-memory fallback) ----------

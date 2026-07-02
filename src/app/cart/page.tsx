@@ -39,11 +39,17 @@ export default function CartPage() {
           <h2 className="text-xl font-black">Order summary</h2>
           <div className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between"><span>Subtotal</span><strong>{formatMoney(subtotal)}</strong></div>
-            <div className="flex justify-between text-slate-500"><span>Shipping</span><span>Calculated at checkout</span></div>
+            <div className="flex justify-between text-slate-500">
+              <span>Shipping promo</span>
+              <span className="inline-flex items-center gap-2">
+                <span className="line-through">{formatMoney(60)}</span>
+                <strong className="text-green-700">{formatMoney(0)}</strong>
+              </span>
+            </div>
             <div className="flex justify-between text-slate-500"><span>Gateway fee</span><span>Calculated at checkout</span></div>
             <div className="flex justify-between text-slate-500"><span>Total weight</span><span>{(totalWeightGrams / 1000).toFixed(2)} kg</span></div>
           </div>
-          <div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs text-slate-700">Shipping is computed by destination zone and weight at checkout.</div>
+          <div className="mt-4 rounded-xl border border-green-200 bg-green-50 p-3 text-xs font-bold text-green-800">Free shipping campaign: delivery fee is waived at checkout.</div>
           <Link href="/checkout" className={`mt-5 block rounded-xl py-3 text-center font-black text-white ${items.length ? 'bg-amber-500' : 'pointer-events-none bg-slate-300'}`}>Proceed to Checkout</Link>
         </aside>
       </div>
