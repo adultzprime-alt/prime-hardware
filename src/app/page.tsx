@@ -7,9 +7,9 @@ export const revalidate = 60;
 
 const promos = [
   { title: 'Hardware Mega Deals', copy: 'Faucets, chargers, and fixtures at budget prices.', cta: 'Shop deals', href: '/catalog?category=deals', className: 'md:col-span-2 md:row-span-2 bg-gradient-to-br from-slate-800 to-slate-600', image: 'https://images.unsplash.com/photo-1583845112203-29329902332e?w=600' },
-  { title: 'Flash Deals Today', copy: 'Daily-reset countdown. Grab hardware picks before the timer ends.', cta: 'View flash deals', href: '#flash-deals', className: 'bg-gradient-to-br from-amber-500 to-amber-700', image: 'https://images.unsplash.com/photo-1504346430712-677b6c9d8c6e?w=600' },
-  { title: 'Under ₱199 Finds', copy: 'Small DIY essentials, big savings.', cta: 'Shop under ₱199', href: '#under-199', className: 'bg-gradient-to-br from-cyan-600 to-slate-700', image: 'https://images.unsplash.com/photo-1554188248-986adbb6be87?w=600' },
-  { title: 'Bulk packs for resellers', copy: 'Cords, hinges, and classroom/office packs.', cta: 'Shop bulk', href: '/bulk-orders', className: 'md:col-span-2 bg-gradient-to-br from-slate-950 to-slate-700', image: 'https://images.unsplash.com/photo-1585155419841-3206c40f4e1d?w=600' },
+  { title: 'Flash Deals Today', copy: 'Daily-reset countdown. Grab hardware picks before the timer ends.', cta: 'View flash deals', href: '#flash-deals', className: 'bg-gradient-to-br from-amber-500 to-amber-700', image: 'https://picsum.photos/id/700/600/400' },
+  { title: 'Under ₱199 Finds', copy: 'Small DIY essentials, big savings.', cta: 'Shop under ₱199', href: '#under-199', className: 'bg-gradient-to-br from-cyan-600 to-slate-700', image: 'https://picsum.photos/id/800/600/400' },
+  { title: 'Bulk packs for resellers', copy: 'Cords, hinges, and classroom/office packs.', cta: 'Shop bulk', href: '/bulk-orders', className: 'md:col-span-2 bg-gradient-to-br from-slate-950 to-slate-700', image: 'https://picsum.photos/id/900/600/400' },
 ];
 
 export default async function Home() {

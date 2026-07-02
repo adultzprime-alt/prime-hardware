@@ -141,7 +141,7 @@ export const products: Product[] = [
   {
     id: 'p-bidet', slug: 'handheld-bidet-sprayer', name: 'Handheld Bidet Sprayer Kit', brand: 'CleanJet',
     description: 'Stainless steel handheld bidet sprayer with hose, wall mount, and T-adapter. Complete DIY kit.',
-    image_path: 'https://images.unsplash.com/photo-1620626090209-4d77b2b9f6c1?w=600', rating: 4.6, sold: 320, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/65535_53578356323_8e4d25eeff_c_600_600_nofilter.jpg', rating: 4.6, sold: 320, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-02T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-bidet-ss', 'p-bidet', 'BIDET-HH-SS', 'Material: Stainless', 499, 580, 700, 60, true)],
@@ -149,7 +149,7 @@ export const products: Product[] = [
   {
     id: 'p-charger', slug: 'usb-c-fast-charger-20w', name: 'USB-C Fast Charger 20W', brand: 'VoltX',
     description: '20W USB-C PD fast charger. Compatible with most phones and small devices. Compact wall plug.',
-    image_path: 'https://images.unsplash.com/photo-1583864954218-9bbc9baa9b8e?w=600', rating: 4.8, sold: 1200, badge: '10% OFF',
+    image_path: 'https://loremflickr.com/cache/resized/65535_54325965742_c281bc7dee_c_600_600_nofilter.jpg', rating: 4.8, sold: 1200, badge: '10% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-03T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [
@@ -160,7 +160,7 @@ export const products: Product[] = [
   {
     id: 'p-cord', slug: 'surge-extension-cord-5m', name: 'Surge Protector Extension Cord 5m', brand: 'VoltX',
     description: '5-meter extension cord with 4 outlets and surge protection. Overload reset button. Grounded.',
-    image_path: 'https://images.unsplash.com/photo-1585155419841-3206c40f4e1d?w=600', rating: 4.5, sold: 410, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/1437_760952544_898b87b0d0_c_600_600_nofilter.jpg', rating: 4.5, sold: 410, badge: null,
     is_bulk: true, moq: 5, status: 'active', created_at: '2026-06-04T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-cord-5m', 'p-cord', 'CORD-SP-5M', 'Length: 5m', 399, 450, 900, 75, true)],
@@ -168,7 +168,7 @@ export const products: Product[] = [
   {
     id: 'p-doorknob', slug: 'privacy-doorknob-set', name: 'Privacy Doorknob Set', brand: 'LockRight',
     description: 'Bedroom/bathroom privacy doorknob set with latch and strike plate. Easy screwdriver install.',
-    image_path: 'https://images.unsplash.com/photo-1554188248-986adbb6be87?w=600', rating: 4.4, sold: 230, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/65535_52709232901_56dcd37ddd_b_600_600_nofilter.jpg', rating: 4.4, sold: 230, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-05T00:00:00.000Z',
     category: { slug: 'hardware-fixtures', name: 'Hardware Fixtures' },
     variants: [
@@ -179,7 +179,7 @@ export const products: Product[] = [
   {
     id: 'p-chair', slug: 'steel-folding-chair', name: 'Steel Folding Chair', brand: 'SeatPro',
     description: 'Powder-coated steel folding chair. 120kg capacity. Folds flat for storage. Sold per piece.',
-    image_path: 'https://images.unsplash.com/photo-1503602649788-4e30c8f1c8c5?w=600', rating: 4.3, sold: 180, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/65535_53950543959_b45a174b22_h_600_600_nofilter.jpg', rating: 4.3, sold: 180, badge: null,
     is_bulk: true, moq: 4, status: 'active', created_at: '2026-06-06T00:00:00.000Z',
     category: { slug: 'home-essentials', name: 'Home Essentials' },
     variants: [
@@ -190,7 +190,7 @@ export const products: Product[] = [
   {
     id: 'p-screwdriver', slug: 'magnetic-screwdriver-set-10pc', name: 'Magnetic Screwdriver Set 10-Piece', brand: 'TurnPro',
     description: '10-piece magnetic screwdriver set with Phillips, flat, and precision bits. Rust-resistant shafts.',
-    image_path: 'https://images.unsplash.com/photo-1504346430712-677b6c9d8c6e?w=600', rating: 4.7, sold: 360, badge: '18% OFF',
+    image_path: 'https://loremflickr.com/cache/resized/65535_52992017070_b6e19505ec_c_600_600_nofilter.jpg', rating: 4.7, sold: 360, badge: '18% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-07T00:00:00.000Z',
     category: { slug: 'tools', name: 'Tools' },
     variants: [v('v-sd-10pc', 'p-screwdriver', 'TOOL-SD-10PC', 'Set: 10 pieces', 349, 425, 1100, 80, true)],
@@ -198,7 +198,7 @@ export const products: Product[] = [
   {
     id: 'p-hinge', slug: 'stainless-door-hinge-4inch', name: 'Stainless Door Hinge 4-inch (pair)', brand: 'LockRight',
     description: '4-inch stainless steel door hinge. Sold per pair with screws. Corrosion-resistant.',
-    image_path: 'https://images.unsplash.com/photo-1554188248-986adbb6be87?w=600', rating: 4.5, sold: 290, badge: '20% OFF',
+    image_path: 'https://loremflickr.com/cache/resized/65535_51033605503_79bfc60beb_b_600_600_nofilter.jpg', rating: 4.5, sold: 290, badge: '20% OFF',
     is_bulk: true, moq: 10, status: 'active', created_at: '2026-06-08T00:00:00.000Z',
     category: { slug: 'deals', name: 'Deals' },
     variants: [v('v-hinge-4in', 'p-hinge', 'HNGE-4IN-SS', 'Size: 4 inch', 89, 112, 300, 200, true)],
@@ -206,7 +206,7 @@ export const products: Product[] = [
   {
     id: 'p-drill', slug: 'cordless-drill-18v', name: 'Cordless Drill Driver 18V', brand: 'TurnPro',
     description: '18V cordless drill driver with 2 batteries and charger. 25+1 torque settings. LED work light.',
-    image_path: 'https://images.unsplash.com/photo-1572981770107-28c7f356e2ef?w=600', rating: 4.6, sold: 150, badge: '12% OFF',
+    image_path: 'https://loremflickr.com/cache/resized/65535_54374661439_92c6b8ab76_b_600_600_nofilter.jpg', rating: 4.6, sold: 150, badge: '12% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-09T00:00:00.000Z',
     category: { slug: 'tools', name: 'Tools' },
     variants: [v('v-drill-18v', 'p-drill', 'TOOL-DRILL-18V', 'Kit: 2 batteries', 1899, 2160, 2200, 25, true)],
@@ -214,7 +214,7 @@ export const products: Product[] = [
   {
     id: 'p-pvc', slug: 'pvc-pipe-1-2-inch-3m', name: 'PVC Pipe 1/2 inch 3m', brand: 'Carter',
     description: '1/2-inch PVC pipe, 3 meters. For water lines and DIY plumbing runs. Cut to length on site.',
-    image_path: 'https://images.unsplash.com/photo-1581243696-4d6d3e1c5e1c?w=600', rating: 4.2, sold: 410, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/7482_26803477720_acc15d1e61_b_600_600_nofilter.jpg', rating: 4.2, sold: 410, badge: null,
     is_bulk: true, moq: 6, status: 'active', created_at: '2026-06-10T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-pvc-3m', 'p-pvc', 'PIPE-PVC-12-3M', 'Length: 3m', 129, 145, 1500, 120, true)],
@@ -222,7 +222,7 @@ export const products: Product[] = [
   {
     id: 'p-bulb', slug: 'led-bulb-9w-e27-2pack', name: 'LED Bulb 9W E27 (2-pack)', brand: 'VoltX',
     description: '9W LED bulb, E27 base, daylight white. 2 pieces per pack. Low heat, long life.',
-    image_path: 'https://images.unsplash.com/photo-1565814329452-e1dea5ca9e1a?w=600', rating: 4.7, sold: 680, badge: '15% OFF',
+    image_path: 'https://loremflickr.com/cache/resized/65535_49419367393_d2aaf2669b_c_600_600_nofilter.jpg', rating: 4.7, sold: 680, badge: '15% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-11T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-bulb-2pk', 'p-bulb', 'BULB-LED-9W-2PK', 'Pack: 2 pieces', 179, 210, 280, 150, true)],
@@ -230,7 +230,7 @@ export const products: Product[] = [
   {
     id: 'p-shelf', slug: 'floating-wall-shelf-60cm', name: 'Floating Wall Shelf 60cm', brand: 'SeatPro',
     description: '60cm floating wall shelf with hidden brackets. MDF with laminate finish. Mounts on drywall or concrete.',
-    image_path: 'https://images.unsplash.com/photo-1595229476691-5fc6c2e4c9bd?w=600', rating: 4.4, sold: 95, badge: null,
+    image_path: 'https://loremflickr.com/cache/resized/7040_6899359793_19574c10b7_b_600_600_nofilter.jpg', rating: 4.4, sold: 95, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-12T00:00:00.000Z',
     category: { slug: 'home-essentials', name: 'Home Essentials' },
     variants: [
@@ -342,16 +342,128 @@ export async function calculateShipping(provinceCode: string, provinceName: stri
   return { fee: bracket.fee, zone };
 }
 
-// ---------- in-memory order store ----------
+// ---------- order store (Supabase when configured, in-memory fallback) ----------
+// Catalog is hardcoded above; only orders + stock movements persist to Supabase
+// so orders survive restarts and the webhook/admin are reliable across instances.
+// When Supabase env is missing, an in-memory store keeps the app running locally.
+
+import { ordersClient, ordersConfigured } from './supabase-server';
+
+// in-memory fallback
 const orderStore = new Map<string, { order: Order; items: OrderItem[] }>();
-const decrementedOrders = new Set<string>(); // idempotency for stock decrement
+const decrementedOrders = new Set<string>(); // idempotency guard for the fallback store
 const stockMovements: Array<{ variant_id: string; delta: number; reason: string; order_id: string | null; created_at: string }> = [];
 
 function newId() {
   return `ord-${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36)}`;
 }
 
+type OrderRow = {
+  id: string;
+  reference_no: string;
+  customer_name: string;
+  customer_email: string;
+  customer_mobile: string;
+  shipping_address: Order['shipping_address'];
+  status: Order['status'];
+  subtotal: number;
+  service_fee: number;
+  shipping_fee: number;
+  total: number;
+  payment_channel: string;
+  gateway_reference: string | null;
+  idempotency_key: string | null;
+  stock_decremented: boolean;
+  created_at: string;
+};
+
+type OrderItemRow = {
+  id: string;
+  order_id: string;
+  variant_id: string;
+  product_name: string;
+  variant_label: string;
+  quantity: number;
+  unit_price: number;
+  line_total: number;
+};
+
+function rowToOrder(row: OrderRow): Order {
+  return {
+    id: row.id,
+    reference_no: row.reference_no,
+    customer_name: row.customer_name,
+    customer_email: row.customer_email,
+    customer_mobile: row.customer_mobile,
+    shipping_address: row.shipping_address,
+    status: row.status,
+    subtotal: Number(row.subtotal),
+    service_fee: Number(row.service_fee),
+    shipping_fee: Number(row.shipping_fee),
+    total: Number(row.total),
+    payment_channel: row.payment_channel,
+    gateway_reference: row.gateway_reference,
+    idempotency_key: row.idempotency_key,
+    created_at: row.created_at,
+  };
+}
+
+function rowToOrderItem(row: OrderItemRow): OrderItem {
+  return {
+    id: row.id,
+    order_id: row.order_id,
+    product_id: null,
+    variant_id: row.variant_id,
+    name: row.product_name,
+    variant_label: row.variant_label,
+    quantity: row.quantity,
+    unit_price: Number(row.unit_price),
+    line_total: Number(row.line_total),
+  };
+}
+
 export async function createOrder(input: OrderInput): Promise<Order> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data, error } = await supabase
+      .from('orders')
+      .insert({
+        reference_no: input.referenceNo,
+        customer_name: input.customerName,
+        customer_email: input.customerEmail,
+        customer_mobile: input.customerMobile,
+        shipping_address: input.shippingAddress,
+        status: input.status,
+        subtotal: input.subtotal,
+        service_fee: input.serviceFee,
+        shipping_fee: input.shippingFee,
+        total: input.total,
+        payment_channel: input.paymentChannel,
+        idempotency_key: input.idempotencyKey,
+        stock_decremented: false,
+      })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    const order = rowToOrder(data as OrderRow);
+
+    if (input.items.length) {
+      const rows = input.items.map((it) => ({
+        order_id: order.id,
+        variant_id: it.variantId ?? '',
+        product_name: it.name,
+        variant_label: it.variantLabel,
+        quantity: it.quantity,
+        unit_price: it.unitPrice,
+        line_total: it.lineTotal,
+      }));
+      const { error: iErr } = await supabase.from('order_items').insert(rows);
+      if (iErr) throw new Error(iErr.message);
+    }
+    return order;
+  }
+
+  // in-memory fallback
   const id = newId();
   const order: Order = {
     id,
@@ -386,6 +498,17 @@ export async function createOrder(input: OrderInput): Promise<Order> {
 }
 
 export async function getOrder(referenceNo: string): Promise<{ order: Order | null; items: OrderItem[] }> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data: orderRow, error } = await supabase.from('orders').select('*').eq('reference_no', referenceNo).maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!orderRow) return { order: null, items: [] };
+    const order = rowToOrder(orderRow as OrderRow);
+    const { data: itemRows, error: iErr } = await supabase.from('order_items').select('*').eq('order_id', order.id);
+    if (iErr) throw new Error(iErr.message);
+    return { order, items: (itemRows ?? []).map(rowToOrderItem) };
+  }
+
   const entry = orderStore.get(referenceNo);
   if (!entry) return { order: null, items: [] };
   return { order: entry.order, items: entry.items };
@@ -395,35 +518,111 @@ export async function markOrderStatus(
   referenceNo: string,
   status: 'completed' | 'cancelled',
 ): Promise<{ order: Order | null; alreadyProcessed: boolean }> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data: existing, error } = await supabase.from('orders').select('*').eq('reference_no', referenceNo).maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!existing) return { order: null, alreadyProcessed: false };
+    const current = rowToOrder(existing as OrderRow);
+    if (current.status === status) return { order: current, alreadyProcessed: true };
+    if (current.status === 'completed' && status === 'cancelled') return { order: current, alreadyProcessed: true };
+
+    const { data: updated, error: uErr } = await supabase
+      .from('orders')
+      .update({ status })
+      .eq('reference_no', referenceNo)
+      .select()
+      .maybeSingle();
+    if (uErr) throw new Error(uErr.message);
+    return { order: (updated as OrderRow) ? rowToOrder(updated as OrderRow) : current, alreadyProcessed: false };
+  }
+
   const entry = orderStore.get(referenceNo);
   if (!entry) return { order: null, alreadyProcessed: false };
-
   if (entry.order.status === status) return { order: entry.order, alreadyProcessed: true };
   if (entry.order.status === 'completed' && status === 'cancelled') return { order: entry.order, alreadyProcessed: true };
-
   entry.order.status = status;
   return { order: entry.order, alreadyProcessed: false };
 }
 
 export async function setOrderGatewayReference(referenceNo: string, gatewayReference: string | null): Promise<void> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    await supabase.from('orders').update({ gateway_reference: gatewayReference }).eq('reference_no', referenceNo);
+    return;
+  }
   const entry = orderStore.get(referenceNo);
   if (entry) entry.order.gateway_reference = gatewayReference;
 }
 
 export async function getOrderItems(orderId: string): Promise<OrderItem[]> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data, error } = await supabase.from('order_items').select('*').eq('order_id', orderId);
+    if (error) throw new Error(error.message);
+    return (data ?? []).map(rowToOrderItem);
+  }
   for (const entry of orderStore.values()) {
     if (entry.order.id === orderId) return entry.items;
   }
   return [];
 }
 
+/**
+ * Decrement hardcoded catalog stock for each line item, idempotently.
+ * Supabase: guarded by `orders.stock_decremented` (atomic flip false→true).
+ * Fallback: guarded by the in-memory `decrementedOrders` set.
+ * Records a stock_movements row per variant (Supabase or in-memory).
+ */
 export async function decrementStockForOrder(orderId: string): Promise<{ ok: boolean; reason?: string }> {
-  if (decrementedOrders.has(orderId)) return { ok: true }; // idempotent
+  // Resolve the order's items + reference, from whichever store holds it.
+  let items: OrderItem[];
+
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data: orderRow, error } = await supabase.from('orders').select('id, reference_no, stock_decremented').eq('id', orderId).maybeSingle();
+    if (error) return { ok: false, reason: error.message };
+    if (!orderRow) return { ok: false, reason: 'Order not found' };
+    if ((orderRow as OrderRow).stock_decremented) return { ok: true }; // idempotent
+
+    const { data: itemRows, error: iErr } = await supabase.from('order_items').select('*').eq('order_id', orderId);
+    if (iErr) return { ok: false, reason: iErr.message };
+    items = (itemRows ?? []).map(rowToOrderItem);
+
+    // Atomically claim the decrement so a concurrent webhook can't double-decrement.
+    const { data: claimed, error: claimErr } = await supabase
+      .from('orders')
+      .update({ stock_decremented: true })
+      .eq('id', orderId)
+      .eq('stock_decremented', false)
+      .select('id')
+      .maybeSingle();
+    if (claimErr) return { ok: false, reason: claimErr.message };
+    if (!claimed) return { ok: true }; // someone else claimed it first — treat as already done
+
+    for (const item of items) {
+      if (!item.variant_id) continue;
+      const variant = findVariant(item.variant_id);
+      if (!variant) continue;
+      const previous = variant.stock;
+      variant.stock = Math.max(0, variant.stock - item.quantity);
+      await supabase.from('stock_movements').insert({
+        variant_id: variant.id,
+        delta: variant.stock - previous,
+        reason: 'order_completed',
+        order_id: orderId,
+      });
+    }
+    return { ok: true };
+  }
+
+  if (decrementedOrders.has(orderId)) return { ok: true };
   decrementedOrders.add(orderId);
 
   for (const entry of orderStore.values()) {
     if (entry.order.id !== orderId) continue;
-    for (const item of entry.items) {
+    items = entry.items;
+    for (const item of items) {
       if (!item.variant_id) continue;
       const variant = findVariant(item.variant_id);
       if (!variant) continue;
@@ -444,6 +643,16 @@ export async function decrementStockForOrder(orderId: string): Promise<{ ok: boo
 
 // ---------- admin ----------
 export async function listOrders(opts: { status?: string; limit?: number } = {}): Promise<Order[]> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    let query = supabase.from('orders').select('*').order('created_at', { ascending: false });
+    if (opts.status && opts.status !== 'all') query = query.eq('status', opts.status);
+    const limit = opts.limit ?? 100;
+    query = query.limit(limit);
+    const { data, error } = await query;
+    if (error) throw new Error(error.message);
+    return (data ?? []).map(rowToOrder);
+  }
   let list = [...orderStore.values()].map((e) => e.order);
   if (opts.status && opts.status !== 'all') list = list.filter((o) => o.status === opts.status);
   list.sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -451,6 +660,12 @@ export async function listOrders(opts: { status?: string; limit?: number } = {})
 }
 
 export async function adminUpdateOrderStatus(referenceNo: string, status: Order['status']): Promise<Order | null> {
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    const { data, error } = await supabase.from('orders').update({ status }).eq('reference_no', referenceNo).select().maybeSingle();
+    if (error) throw new Error(error.message);
+    return data ? rowToOrder(data as OrderRow) : null;
+  }
   const entry = orderStore.get(referenceNo);
   if (!entry) return null;
   entry.order.status = status;
@@ -473,6 +688,16 @@ export async function updateVariantStock(variantId: string, newStock: number, re
   const clamped = Math.max(0, Math.floor(newStock));
   const previous = variant.stock;
   variant.stock = clamped;
+  if (ordersConfigured()) {
+    const supabase = ordersClient();
+    await supabase.from('stock_movements').insert({
+      variant_id: variantId,
+      delta: clamped - previous,
+      reason: reason || 'admin_adjustment',
+      order_id: null,
+    });
+    return;
+  }
   stockMovements.push({
     variant_id: variantId,
     delta: clamped - previous,
@@ -481,3 +706,4 @@ export async function updateVariantStock(variantId: string, newStock: number, re
     created_at: new Date().toISOString(),
   });
 }
+
