@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f5f7;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -12,15 +12,32 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+a { text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.ticker-track { animation: ticker-marquee 28s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+.nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.45) transparent; }
+.nav-scroll::-webkit-scrollbar { height: 7px; }
+.nav-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+.nav-scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #f59e0b, #ffffff); border-radius: 999px; }
+
+@keyframes ticker-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }

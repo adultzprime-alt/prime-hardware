@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prime Hardware
 
-## Getting Started
+Hardware essentials e-commerce storefront (faucets, bidets, chargers, cords, doorknobs, tools, small appliances, bulk packs). Replicated from the Prime Academics school-supplies demo, with a real data layer.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router) + React 19 + TypeScript + Tailwind v4
+- **Hardcoded catalog** — products + variants (SKU, price, stock, weight) in `src/lib/db.ts`
+- **Epaygames** — PH payment gateway (GCash, Maya, Bayad)
+- **Resend** — order confirmation email
+- **Vercel** — hosting
+
+> **Prototype status:** the catalog is hardcoded and orders live in an in-memory store (no database). Data resets on server restart and is per-instance — fine for a prototype, not for live. To go live, swap the in-memory store in `src/lib/db.ts` for a real database.
+
+## Architecture
+
+```
+browse (Server Components, ISR) → add to cart (localStorage) → /checkout
+  → POST /api/checkout  (resolves variants server-side, enforces stock + MOQ,
+                          computes shipping + gateway fee, saves order with
+                          idempotency_key, generates Epaygames transaction)
+  → redirect to Epaygames → on payment, gateway calls POST /api/payment/webhook
+  → verifies HMAC signature → marks order completed (idempotent — replays don't
+     re-email or double-decrement stock) → decrements stock → sends Resend email
+  → /order-success
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+A minimal fulfillment admin at `/admin` (password gate via `ADMIN_PASSWORD`): orders list with status filter, order detail with status transitions, and a per-variant stock editor.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+### 1. Environment
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local` and fill in:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `EPAYGAMES_*` (staging until you go live; set `EPAYGAMES_ENV=production` + the production IPs when ready)
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (optional — without it, emails are skipped)
+- `NEXT_PUBLIC_SITE_URL` (your deploy URL — used to build the gateway redirect + webhook URLs)
+- `ADMIN_PASSWORD` (to enable the `/admin` fulfillment UI)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No database env is needed — the catalog is hardcoded in `src/lib/db.ts` and orders are held in memory. Without Epaygames creds, checkout captures a `pending` order and shows a setup-required notice (manual mode).
 
-## Deploy on Vercel
+### 2. Run
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Payment webhook
+
+After a payment, Epaygames POSTs to `/api/payment/webhook`. Configure that URL in your Epaygames merchant dashboard (or set `EPAYGAMES_WEBHOOK_URL`). The webhook verifies the HMAC and is idempotent — replays don't re-send the email or double-decrement stock.
+
+## Catalog
+
+Products, variants, and shipping rates are defined in `src/lib/db.ts`. Add or edit items there directly (each variant carries its own SKU, price, compare-at, weight, and stock).
+
+## Images
+
+Product photos use Unsplash URLs for convenience. For production, self-host them (Vercel Blob / your own CDN) and update `image_path`.
+
