@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "cdn.eplayment.co" },
+      { protocol: "https", hostname: "rrqkpfbibuwjalwkltwb.supabase.co" },
     ],
   },
 };

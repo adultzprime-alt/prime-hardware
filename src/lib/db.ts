@@ -122,6 +122,8 @@ export const categories: Category[] = [
   { id: 'c-deals', slug: 'deals', name: 'Deals' },
 ];
 
+const PRODUCT_IMAGE_BASE = 'https://rrqkpfbibuwjalwkltwb.supabase.co/storage/v1/object/public/product-images/products';
+
 function v(id: string, productId: string, sku: string, label: string, price: number, compare_at: number | null, weight_grams: number, stock: number, is_default: boolean): ProductVariant {
   return { id, product_id: productId, sku, label, price, compare_at, weight_grams, stock, is_default };
 }
@@ -130,7 +132,7 @@ export const products: Product[] = [
   {
     id: 'p-faucet', slug: 'single-lever-basin-faucet', name: 'Single-Lever Basin Faucet', brand: 'Carter',
     description: 'Chrome-finish single-lever basin faucet with ceramic cartridge. Easy DIY install for bathroom or kitchen sinks.',
-    image_path: 'https://images.unsplash.com/photo-1583845112203-29329902332e?w=600', rating: 4.7, sold: 540, badge: '15% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/single-lever-basin-faucet/hero.jpg`, rating: 4.7, sold: 540, badge: '15% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-01T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [
@@ -141,7 +143,7 @@ export const products: Product[] = [
   {
     id: 'p-bidet', slug: 'handheld-bidet-sprayer', name: 'Handheld Bidet Sprayer Kit', brand: 'CleanJet',
     description: 'Stainless steel handheld bidet sprayer with hose, wall mount, and T-adapter. Complete DIY kit.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_53578356323_8e4d25eeff_c_600_600_nofilter.jpg', rating: 4.6, sold: 320, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/handheld-bidet-sprayer/hero.jpg`, rating: 4.6, sold: 320, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-02T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-bidet-ss', 'p-bidet', 'BIDET-HH-SS', 'Material: Stainless', 499, 580, 700, 60, true)],
@@ -149,7 +151,7 @@ export const products: Product[] = [
   {
     id: 'p-charger', slug: 'usb-c-fast-charger-20w', name: 'USB-C Fast Charger 20W', brand: 'VoltX',
     description: '20W USB-C PD fast charger. Compatible with most phones and small devices. Compact wall plug.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_54325965742_c281bc7dee_c_600_600_nofilter.jpg', rating: 4.8, sold: 1200, badge: '10% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/usb-c-fast-charger-20w/hero.jpg`, rating: 4.8, sold: 1200, badge: '10% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-03T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [
@@ -160,7 +162,7 @@ export const products: Product[] = [
   {
     id: 'p-cord', slug: 'surge-extension-cord-5m', name: 'Surge Protector Extension Cord 5m', brand: 'VoltX',
     description: '5-meter extension cord with 4 outlets and surge protection. Overload reset button. Grounded.',
-    image_path: 'https://loremflickr.com/cache/resized/1437_760952544_898b87b0d0_c_600_600_nofilter.jpg', rating: 4.5, sold: 410, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/surge-extension-cord-5m/hero.jpg`, rating: 4.5, sold: 410, badge: null,
     is_bulk: true, moq: 5, status: 'active', created_at: '2026-06-04T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-cord-5m', 'p-cord', 'CORD-SP-5M', 'Length: 5m', 399, 450, 900, 75, true)],
@@ -168,7 +170,7 @@ export const products: Product[] = [
   {
     id: 'p-doorknob', slug: 'privacy-doorknob-set', name: 'Privacy Doorknob Set', brand: 'LockRight',
     description: 'Bedroom/bathroom privacy doorknob set with latch and strike plate. Easy screwdriver install.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_52709232901_56dcd37ddd_b_600_600_nofilter.jpg', rating: 4.4, sold: 230, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/privacy-doorknob-set/hero.webp`, rating: 4.4, sold: 230, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-05T00:00:00.000Z',
     category: { slug: 'hardware-fixtures', name: 'Hardware Fixtures' },
     variants: [
@@ -179,7 +181,7 @@ export const products: Product[] = [
   {
     id: 'p-chair', slug: 'steel-folding-chair', name: 'Steel Folding Chair', brand: 'SeatPro',
     description: 'Powder-coated steel folding chair. 120kg capacity. Folds flat for storage. Sold per piece.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_53950543959_b45a174b22_h_600_600_nofilter.jpg', rating: 4.3, sold: 180, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/steel-folding-chair/hero.jpg`, rating: 4.3, sold: 180, badge: null,
     is_bulk: true, moq: 4, status: 'active', created_at: '2026-06-06T00:00:00.000Z',
     category: { slug: 'home-essentials', name: 'Home Essentials' },
     variants: [
@@ -190,7 +192,7 @@ export const products: Product[] = [
   {
     id: 'p-screwdriver', slug: 'magnetic-screwdriver-set-10pc', name: 'Magnetic Screwdriver Set 10-Piece', brand: 'TurnPro',
     description: '10-piece magnetic screwdriver set with Phillips, flat, and precision bits. Rust-resistant shafts.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_52992017070_b6e19505ec_c_600_600_nofilter.jpg', rating: 4.7, sold: 360, badge: '18% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/magnetic-screwdriver-set-10pc/hero.jpg`, rating: 4.7, sold: 360, badge: '18% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-07T00:00:00.000Z',
     category: { slug: 'tools', name: 'Tools' },
     variants: [v('v-sd-10pc', 'p-screwdriver', 'TOOL-SD-10PC', 'Set: 10 pieces', 349, 425, 1100, 80, true)],
@@ -198,7 +200,7 @@ export const products: Product[] = [
   {
     id: 'p-hinge', slug: 'stainless-door-hinge-4inch', name: 'Stainless Door Hinge 4-inch (pair)', brand: 'LockRight',
     description: '4-inch stainless steel door hinge. Sold per pair with screws. Corrosion-resistant.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_51033605503_79bfc60beb_b_600_600_nofilter.jpg', rating: 4.5, sold: 290, badge: '20% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/stainless-door-hinge-4inch/hero.jpg`, rating: 4.5, sold: 290, badge: '20% OFF',
     is_bulk: true, moq: 10, status: 'active', created_at: '2026-06-08T00:00:00.000Z',
     category: { slug: 'deals', name: 'Deals' },
     variants: [v('v-hinge-4in', 'p-hinge', 'HNGE-4IN-SS', 'Size: 4 inch', 89, 112, 300, 200, true)],
@@ -206,7 +208,7 @@ export const products: Product[] = [
   {
     id: 'p-drill', slug: 'cordless-drill-18v', name: 'Cordless Drill Driver 18V', brand: 'TurnPro',
     description: '18V cordless drill driver with 2 batteries and charger. 25+1 torque settings. LED work light.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_54374661439_92c6b8ab76_b_600_600_nofilter.jpg', rating: 4.6, sold: 150, badge: '12% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/cordless-drill-18v/hero.jpg`, rating: 4.6, sold: 150, badge: '12% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-09T00:00:00.000Z',
     category: { slug: 'tools', name: 'Tools' },
     variants: [v('v-drill-18v', 'p-drill', 'TOOL-DRILL-18V', 'Kit: 2 batteries', 1899, 2160, 2200, 25, true)],
@@ -214,7 +216,7 @@ export const products: Product[] = [
   {
     id: 'p-pvc', slug: 'pvc-pipe-1-2-inch-3m', name: 'PVC Pipe 1/2 inch 3m', brand: 'Carter',
     description: '1/2-inch PVC pipe, 3 meters. For water lines and DIY plumbing runs. Cut to length on site.',
-    image_path: 'https://loremflickr.com/cache/resized/7482_26803477720_acc15d1e61_b_600_600_nofilter.jpg', rating: 4.2, sold: 410, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/pvc-pipe-1-2-inch-3m/hero.jpg`, rating: 4.2, sold: 410, badge: null,
     is_bulk: true, moq: 6, status: 'active', created_at: '2026-06-10T00:00:00.000Z',
     category: { slug: 'plumbing', name: 'Plumbing' },
     variants: [v('v-pvc-3m', 'p-pvc', 'PIPE-PVC-12-3M', 'Length: 3m', 129, 145, 1500, 120, true)],
@@ -222,7 +224,7 @@ export const products: Product[] = [
   {
     id: 'p-bulb', slug: 'led-bulb-9w-e27-2pack', name: 'LED Bulb 9W E27 (2-pack)', brand: 'VoltX',
     description: '9W LED bulb, E27 base, daylight white. 2 pieces per pack. Low heat, long life.',
-    image_path: 'https://loremflickr.com/cache/resized/65535_49419367393_d2aaf2669b_c_600_600_nofilter.jpg', rating: 4.7, sold: 680, badge: '15% OFF',
+    image_path: `${PRODUCT_IMAGE_BASE}/led-bulb-9w-e27-2pack/hero.jpg`, rating: 4.7, sold: 680, badge: '15% OFF',
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-11T00:00:00.000Z',
     category: { slug: 'electrical', name: 'Electrical & Chargers' },
     variants: [v('v-bulb-2pk', 'p-bulb', 'BULB-LED-9W-2PK', 'Pack: 2 pieces', 179, 210, 280, 150, true)],
@@ -230,7 +232,7 @@ export const products: Product[] = [
   {
     id: 'p-shelf', slug: 'floating-wall-shelf-60cm', name: 'Floating Wall Shelf 60cm', brand: 'SeatPro',
     description: '60cm floating wall shelf with hidden brackets. MDF with laminate finish. Mounts on drywall or concrete.',
-    image_path: 'https://loremflickr.com/cache/resized/7040_6899359793_19574c10b7_b_600_600_nofilter.jpg', rating: 4.4, sold: 95, badge: null,
+    image_path: `${PRODUCT_IMAGE_BASE}/floating-wall-shelf-60cm/hero.webp`, rating: 4.4, sold: 95, badge: null,
     is_bulk: false, moq: 1, status: 'active', created_at: '2026-06-12T00:00:00.000Z',
     category: { slug: 'home-essentials', name: 'Home Essentials' },
     variants: [
@@ -706,4 +708,3 @@ export async function updateVariantStock(variantId: string, newStock: number, re
     created_at: new Date().toISOString(),
   });
 }
-
