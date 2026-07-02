@@ -24,6 +24,7 @@ export default async function Home() {
   const featured = products.slice(0, 12);
   const flashDeals = products.filter((p) => p.badge).slice(0, 10);
   const bulkPacks = products.filter((p) => p.is_bulk).slice(0, 10);
+  const twentyBelow = products.filter((p) => minProductPrice(p) <= 20).slice(0, 12);
   const newArrivals = products.slice(0, 12);
 
   return (
@@ -86,7 +87,12 @@ export default async function Home() {
 
       <section id="under-199" className="mx-auto max-w-7xl px-4 py-8">
         <SectionHeader eyebrow="Small budget, useful picks" title="Under ₱199 Finds" href="/catalog" />
-        {products.length ? <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">{products.filter((p) => Math.min(...(p.variants?.map((v) => v.price) ?? [0])) < 199).slice(0, 12).map((product) => <ProductCard key={product.id} product={product} />)}</div> : <EmptyState />}
+        {products.length ? <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">{products.filter((p) => minProductPrice(p) < 199).slice(0, 12).map((product) => <ProductCard key={product.id} product={product} />)}</div> : <EmptyState />}
+      </section>
+
+      <section id="twenty-below" className="mx-auto max-w-7xl px-4 py-8">
+        <SectionHeader eyebrow="Counter essentials" title="₱20 and Below Add-ons" href="/catalog?sort=Price%3A%20Low%20to%20High" />
+        {twentyBelow.length ? <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">{twentyBelow.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <EmptyState />}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-8">
@@ -108,4 +114,9 @@ function EmptyState() {
       No products loaded. Run the Supabase migration + seed, and set <code className="rounded bg-slate-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_URL</code> / <code className="rounded bg-slate-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>.
     </div>
   );
+}
+
+function minProductPrice(product: Awaited<ReturnType<typeof getProducts>>[number]) {
+  const prices = product.variants?.map((v) => v.price) ?? [];
+  return prices.length ? Math.min(...prices) : 0;
 }
